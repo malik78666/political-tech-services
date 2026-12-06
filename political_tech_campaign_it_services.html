@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Political Tech &amp; Campaign IT Services</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#050A14',
+                            900: '#0A1224',
+                            850: '#0F1B33',
+                            800: '#162544',
+                        },
+                        emerald: {
+                            450: '#10B981',
+                            550: '#059669',
+                        },
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#D97706',
+                            600: '#B45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-navy-950 text-slate-200 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden">
+
+    <!-- Ambient Deep Navy, Emerald & Gold Background Glows -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+        <div class="absolute -top-48 left-1/4 w-[32rem] h-[32rem] bg-emerald-600/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -right-32 w-[28rem] h-[28rem] bg-amber-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-48 -left-24 w-[30rem] h-[30rem] bg-sky-600/10 rounded-full blur-3xl"></div>
+        <!-- Subtle Grid Overlay -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b22_1px,transparent_1px),linear-gradient(to_bottom,#1e293b22_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-navy-950/85 border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Identity -->
+                <a href="#" class="flex items-center gap-3.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 via-emerald-600 to-amber-500 p-[1px] shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full rounded-[11px] bg-navy-900 flex items-center justify-center text-emerald-400">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-white tracking-tight text-base sm:text-lg block leading-none">
+                            POLI<span class="text-emerald-400">TECH</span> <span class="text-amber-400">PK</span>
+                        </span>
+                        <span class="text-[11px] font-mono text-slate-400 tracking-wider uppercase block mt-1">
+                            Campaign &amp; Sovereign IT Systems
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#capabilities" class="hover:text-emerald-400 transition-colors">Core Capabilities</a>
+                    <a href="#architecture" class="hover:text-emerald-400 transition-colors">Sovereign Stack</a>
+                    <a href="#packages" class="hover:text-emerald-400 transition-colors">Engagement Tiers</a>
+                    <a href="#proposal-builder" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-navy-950 font-semibold shadow-lg shadow-emerald-500/20 transition-all flex items-center gap-2">
+                        <span>Request Campaign Proposal</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-navy-900 border border-slate-800 text-slate-300 hover:text-white">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-navy-900 border-b border-slate-800 px-4 pt-3 pb-5 space-y-2">
+            <a href="#capabilities" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-navy-800 hover:text-emerald-400">Core Capabilities</a>
+            <a href="#architecture" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-navy-800 hover:text-emerald-400">Sovereign Stack</a>
+            <a href="#packages" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-navy-800 hover:text-emerald-400">Engagement Tiers</a>
+            <a href="#proposal-builder" class="block px-4 py-3 rounded-xl text-sm font-semibold bg-emerald-500 text-navy-950 text-center mt-2">Request Campaign Proposal</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <section class="relative pt-14 pb-20 sm:pt-24 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Hero Left Copy -->
+                <div class="lg:col-span-7 text-left">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-navy-900 border border-emerald-500/30 text-xs font-mono text-emerald-400 mb-6 shadow-inner">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                        <span>BUILT FOR PAKISTAN'S NEXT-GENERATION POLITICAL MOVEMENTS</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-white leading-[1.12] mb-6">
+                        Modernize Your Political Movement with
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-400">
+                            Data, AI &amp; Digital Infrastructure
+                        </span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300/90 leading-relaxed mb-4 max-w-2xl">
+                        From grassroots member onboarding and constituency-level voter analytics to live Election Day War-Rooms and 100% sovereign self-hosted AI—we engineer the complete digital backbone your party needs to organize, mobilize, and win.
+                    </p>
+                    <p class="text-sm text-amber-300/90 font-medium mb-8 flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                        <span>Bilingual Urdu &amp; English systems engineered by Waheed Hussain &mdash; Data, AI &amp; Infrastructure Specialist.</span>
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                        <a href="#proposal-builder" class="px-7 py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-navy-950 font-bold text-sm sm:text-base shadow-xl shadow-emerald-500/25 transition-all flex items-center justify-center gap-2.5">
+                            <span>Request Campaign Proposal</span>
+                            <i data-lucide="file-signature" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#capabilities" class="px-7 py-4 rounded-xl bg-navy-900 hover:bg-navy-850 text-slate-100 font-semibold text-sm sm:text-base border border-slate-700/90 hover:border-amber-500/50 transition-all flex items-center justify-center gap-2.5">
+                            <i data-lucide="layers" class="w-4 h-4 text-amber-400"></i>
+                            <span>Explore 6 Core Systems</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Right Tactical Command Preview Card -->
+                <div class="lg:col-span-5">
+                    <div class="p-6 sm:p-7 rounded-3xl bg-gradient-to-b from-navy-900 to-navy-950 border border-slate-800 shadow-2xl relative overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-emerald-500 via-amber-400 to-emerald-500"></div>
+                        
+                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-800/80">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                                <span class="text-xs font-mono uppercase tracking-wider text-slate-300">CENTRAL WAR-ROOM TELEMETRY</span>
+                            </div>
+                            <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                                SOVEREIGN NODE
+                            </span>
+                        </div>
+
+                        <!-- Simulated Constituency Readiness Metrics -->
+                        <div class="space-y-4 mb-6">
+                            <div class="p-3.5 rounded-2xl bg-navy-950/90 border border-slate-800/90 flex items-center justify-between">
+                                <div>
+                                    <div class="text-xs text-slate-400">Constituency Coverage (NA / PP / PS)</div>
+                                    <div class="text-lg font-bold text-white font-mono mt-0.5">266 National &bull; 593 Provincial</div>
+                                </div>
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="p-3.5 rounded-2xl bg-navy-950/90 border border-slate-800/90">
+                                    <div class="text-[11px] font-mono text-slate-400 uppercase">Data Sovereignty</div>
+                                    <div class="text-base font-bold text-emerald-400 mt-1">100% On-Premise</div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">Zero 3rd-party leaks</div>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-navy-950/90 border border-slate-800/90">
+                                    <div class="text-[11px] font-mono text-slate-400 uppercase">Bilingual AI</div>
+                                    <div class="text-base font-bold text-amber-400 mt-1">Urdu + English</div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">Local LLM Inference</div>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-navy-950/90 border border-slate-800/90">
+                                <div class="flex items-center justify-between text-xs mb-2">
+                                    <span class="text-slate-400">Polling Agent &amp; Booth Sync Readiness</span>
+                                    <span class="font-mono text-emerald-400 font-semibold">Real-Time Encrypted</span>
+                                </div>
+                                <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                                    <div class="w-[94%] h-full bg-gradient-to-r from-emerald-500 to-amber-400 rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs font-mono text-slate-400 pt-2 border-t border-slate-800/80">
+                            <span>Stack: Python &bull; ML &bull; Docker &bull; Local AI</span>
+                            <span class="text-emerald-400 flex items-center gap-1">
+                                <i data-lucide="lock" class="w-3.5 h-3.5"></i> E2E Secured
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Core Political IT Services Grid (6 Interactive Cards) -->
+        <section id="capabilities" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-800/70">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-amber-400 font-semibold">6 Integrated Campaign Pillars</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Core Political IT &amp; AI Services</h2>
+                </div>
+                <p class="text-sm text-slate-400 max-w-md">
+                    Click any service module to inspect its technical deliverables or add it directly to your custom party proposal below.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+                
+                <!-- Card 1: Digital Party Portal & Membership Management System -->
+                <div data-service-card="Digital Party Portal & Membership Management System" class="service-card group p-6 sm:p-7 rounded-2xl bg-navy-900/90 border border-slate-800 hover:border-emerald-500/60 transition-all duration-300 flex flex-col justify-between shadow-xl">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
+                                <i data-lucide="users" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-navy-950 text-emerald-400 border border-slate-800">01 / ORGANIZATION</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3 group-hover:text-emerald-300 transition-colors">
+                            Digital Party Portal &amp; Membership Management System
+                        </h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-5">
+                            A centralized national digital structure for rapid volunteer onboarding, verified member registries, and hierarchical leadership control from Central Secretariat down to Union Council level.
+                        </p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-300 mb-6">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span>Automated CNIC &amp; NA/PP/PS/UC constituency tagging</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span>Role-based dashboards (Central, Provincial, District &amp; Youth Wing)</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span>Digital membership cards &amp; verified volunteer task tracking</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                        <span class="text-xs font-mono text-slate-500">Web + Mobile Portal</span>
+                        <button type="button" onclick="toggleModuleFromCard('Digital Party Portal & Membership Management System')" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1.5 py-1 px-2.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 transition-colors">
+                            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+                            <span>Add to Proposal</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2: Voter & Constituency Data Analytics -->
+                <div data-service-card="Voter & Constituency Data Analytics" class="service-card group p-6 sm:p-7 rounded-2xl bg-navy-900/90 border border-slate-800 hover:border-amber-500/60 transition-all duration-300 flex flex-col justify-between shadow-xl">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-400 group-hover:scale-110 transition-transform">
+                                <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-navy-950 text-amber-400 border border-slate-800">02 / DATA SCIENCE</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3 group-hover:text-amber-300 transition-colors">
+                            Voter &amp; Constituency Data Analytics
+                        </h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-5">
+                            Turn raw electoral rolls and historical polling station results into actionable campaign intelligence using custom Python pipelines and machine learning models.
+                        </p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-300 mb-6">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                                <span>Electoral roll segmentation &amp; household/block-code clustering</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                                <span>Booth-level historical performance &amp; demographic heatmaps</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                                <span>Swing-voter &amp; turnout propensity modeling via Python / ML</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                        <span class="text-xs font-mono text-slate-500">Python &bull; XGBoost &bull; GIS</span>
+                        <button type="button" onclick="toggleModuleFromCard('Voter & Constituency Data Analytics')" class="text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1.5 py-1 px-2.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 transition-colors">
+                            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+                            <span>Add to Proposal</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3: Campaign War-Room & Live Election Day Dashboard -->
+                <div data-service-card="Campaign War-Room & Live Election Day Dashboard" class="service-card group p-6 sm:p-7 rounded-2xl bg-navy-900/90 border border-slate-800 hover:border-emerald-500/60 transition-all duration-300 flex flex-col justify-between shadow-xl">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
+                                <i data-lucide="activity" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-navy-950 text-emerald-400 border border-slate-800">03 / ELECTION DAY</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3 group-hover:text-emerald-300 transition-colors">
+                            Campaign War-Room &amp; Live Election Day Dashboard
+                        </h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-5">
+                            Real-time command center connecting thousands of polling agents directly to party leadership for live turnout monitoring, Form-45 digitization, and rapid response.
+                        </p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-300 mb-6">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span>Mobile-friendly field app with offline-sync for low-signal areas</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span>Hourly voter turnout tracking &amp; booth-by-booth lead projections</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span>Instant irregularity/incident alerts &amp; verified Form-45 upload</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                        <span class="text-xs font-mono text-slate-500">Live Telemetry &bull; PWA</span>
+                        <button type="button" onclick="toggleModuleFromCard('Campaign War-Room & Live Election Day Dashboard')" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1.5 py-1 px-2.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 transition-colors">
+                            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+                            <span>Add to Proposal</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 4: AI Sentiment & Social Media Intelligence -->
+                <div data-service-card="AI Sentiment & Social Media Intelligence" class="service-card group p-6 sm:p-7 rounded-2xl bg-navy-900/90 border border-slate-800 hover:border-amber-500/60 transition-all duration-300 flex flex-col justify-between shadow-xl">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-400 group-hover:scale-110 transition-transform">
+                                <i data-lucide="brain-circuit" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-navy-950 text-amber-400 border border-slate-800">04 / NARRATIVE AI</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3 group-hover:text-amber-300 transition-colors">
+                            AI Sentiment &amp; Social Media Intelligence
+                        </h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-5">
+                            Monitor public mood across Urdu, Roman Urdu, and English media streams using private local LLMs—giving your media cell real-time narrative intelligence without external data leaks.
+                        </p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-300 mb-6">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                                <span>Urdu, Roman Urdu &amp; English public sentiment &amp; trend tracking</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                                <span>Automated opposition narrative detection &amp; rapid-rebuttal briefs</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                                <span>100% private local AI/LLM processing—zero third-party API exposure</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                        <span class="text-xs font-mono text-slate-500">Ollama &bull; Local LLMs</span>
+                        <button type="button" onclick="toggleModuleFromCard('AI Sentiment & Social Media Intelligence')" class="text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1.5 py-1 px-2.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 transition-colors">
+                            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+                            <span>Add to Proposal</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 5: Secure Party Communications & Private Cloud Infrastructure -->
+                <div data-service-card="Secure Party Communications & Private Cloud Infrastructure" class="service-card group p-6 sm:p-7 rounded-2xl bg-navy-900/90 border border-slate-800 hover:border-emerald-500/60 transition-all duration-300 flex flex-col justify-between shadow-xl">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
+                                <i data-lucide="server" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-navy-950 text-emerald-400 border border-slate-800">05 / SOVEREIGNTY</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3 group-hover:text-emerald-300 transition-colors">
+                            Secure Party Communications &amp; Private Cloud Infrastructure
+                        </h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-5">
+                            Complete digital independence. We deploy containerized, self-hosted servers and encrypted internal communication channels controlled exclusively by your party leadership.
+                        </p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-300 mb-6">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span>Self-hosted Docker &amp; local AI server clusters with automated backups</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span>End-to-end encrypted leadership messaging &amp; document vaults</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span>Full data sovereignty &amp; zero dependency on vulnerable SaaS tools</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                        <span class="text-xs font-mono text-slate-500">Docker &bull; Linux &bull; VPN</span>
+                        <button type="button" onclick="toggleModuleFromCard('Secure Party Communications & Private Cloud Infrastructure')" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1.5 py-1 px-2.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 transition-colors">
+                            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+                            <span>Add to Proposal</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 6: Automated Outreach & Constituent Grievance Bot -->
+                <div data-service-card="Automated Outreach & Constituent Grievance Bot" class="service-card group p-6 sm:p-7 rounded-2xl bg-navy-900/90 border border-slate-800 hover:border-amber-500/60 transition-all duration-300 flex flex-col justify-between shadow-xl">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-400 group-hover:scale-110 transition-transform">
+                                <i data-lucide="message-square-code" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-navy-950 text-amber-400 border border-slate-800">06 / OUTREACH</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3 group-hover:text-amber-300 transition-colors">
+                            Automated Outreach &amp; Constituent Grievance Bot
+                        </h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-5">
+                            Build lasting grassroots trust between elections with AI-powered WhatsApp and SMS bots that log citizen issues by constituency and route them to local representatives.
+                        </p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-300 mb-6">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                                <span>Targeted WhatsApp &amp; SMS voter outreach with polling slip lookup</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                                <span>Bilingual Urdu/English AI assistant for constituent issue intake</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                                <span>Automated constituency scorecard &amp; grievance resolution reports</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                        <span class="text-xs font-mono text-slate-500">WhatsApp API &bull; NLP</span>
+                        <button type="button" onclick="toggleModuleFromCard('Automated Outreach & Constituent Grievance Bot')" class="text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1.5 py-1 px-2.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 transition-colors">
+                            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+                            <span>Add to Proposal</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. Why Choose Our Tech Stack -->
+        <section id="architecture" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-800/70">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-5">
+                    <span class="text-xs font-mono uppercase tracking-widest text-emerald-400 font-semibold">Strategic Technical Advantage</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">
+                        Why Choose Our Sovereign Tech Stack?
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-400 leading-relaxed mb-6">
+                        Generic off-the-shelf software exposes sensitive voter lists to foreign clouds and fails under Election Day load. We engineer dedicated, self-hosted Python, ML, and containerized infrastructure built specifically for Pakistan's political realities.
+                    </p>
+                    <div class="p-4 rounded-2xl bg-navy-900 border border-slate-800 font-mono text-xs text-slate-300 space-y-1.5">
+                        <div class="text-amber-400 font-semibold">// SOVEREIGN CAMPAIGN ARCHITECTURE</div>
+                        <div><span class="text-emerald-400">&gt;</span> Hosting: Self-Hosted Private Cloud / Local Nodes</div>
+                        <div><span class="text-emerald-400">&gt;</span> AI Engine: Local Ollama LLMs (Urdu + English)</div>
+                        <div><span class="text-emerald-400">&gt;</span> Analytics: Python, Pandas, XGBoost &amp; Geospatial</div>
+                        <div><span class="text-emerald-400">&gt;</span> Ownership: 100% Source Code &amp; Data Custody</div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="p-6 rounded-2xl bg-navy-900/80 border border-slate-800 hover:border-emerald-500/40 transition-colors">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4">
+                            <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Data Privacy &amp; Self-Hosted Security</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Your member databases, voter rolls, and internal strategies stay on private servers under your party's exclusive encryption keys—never shared with third-party vendors.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-navy-900/80 border border-slate-800 hover:border-amber-500/40 transition-colors">
+                        <div class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-4">
+                            <i data-lucide="zap" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Custom-Built Deployment Speed</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Modular Docker and Python architecture allows us to deploy your party portal, membership registration, and analytics dashboards in days—not months.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-navy-900/80 border border-slate-800 hover:border-emerald-500/40 transition-colors">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4">
+                            <i data-lucide="cpu" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Predictive Constituency Analytics</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Allocate campaign budgets and leadership rallies where they matter most using ML-driven swing-booth identification and historical margin modeling.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-navy-900/80 border border-slate-800 hover:border-amber-500/40 transition-colors">
+                        <div class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-4">
+                            <i data-lucide="radio" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">24/7 War-Room Reliability</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Engineered with redundant containers, offline-capable field apps, and low-bandwidth optimization so polling day reporting never stalls.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Interactive Package / Engagement Models -->
+        <section id="packages" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-800/70">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-mono uppercase tracking-widest text-amber-400 font-semibold">Scalable Deployment Tiers</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">Campaign Engagement Models</h2>
+                <p class="text-sm sm:text-base text-slate-400">
+                    Whether launching a new political movement from the ground up or equipping hundreds of constituencies for general elections, select a tier to pre-configure your proposal.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                
+                <!-- Tier 1: Foundation Setup -->
+                <div class="p-7 sm:p-8 rounded-3xl bg-navy-900/90 border border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+                                Tier 01 &bull; Party Launch
+                            </span>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-white mb-2">Foundation Setup</h3>
+                        <p class="text-sm text-slate-400 mb-6">
+                            Ideal for newly registered parties establishing their digital identity, nationwide member registration, and secure leadership communications.
+                        </p>
+                        <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-1"></i>
+                                <span>Digital Party Portal &amp; CNIC/Constituency Member Onboarding</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-1"></i>
+                                <span>Central &amp; Provincial Hierarchical Admin Dashboards</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-1"></i>
+                                <span>Encrypted Internal Comms &amp; Private Cloud Setup</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-1"></i>
+                                <span>Basic WhatsApp/SMS Member Verification &amp; Broadcasts</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="selectTier('Foundation Setup', ['Digital Party Portal & Membership Management System', 'Secure Party Communications & Private Cloud Infrastructure'])"
+                        class="w-full py-3.5 px-5 rounded-xl bg-navy-800 hover:bg-navy-850 text-white font-semibold text-sm border border-slate-700 hover:border-emerald-500/50 transition-all flex items-center justify-center gap-2">
+                        <span>Select Foundation Setup</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-emerald-400"></i>
+                    </button>
+                </div>
+
+                <!-- Tier 2: Constituency Campaign Suite (Featured) -->
+                <div class="p-7 sm:p-8 rounded-3xl bg-gradient-to-b from-navy-850 to-navy-900 border-2 border-emerald-500/70 shadow-2xl shadow-emerald-500/10 flex flex-col justify-between relative">
+                    <div class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-gradient-to-r from-emerald-500 to-amber-400 text-navy-950 font-mono text-[11px] font-bold uppercase tracking-wider shadow-lg">
+                        Most Popular for Elections
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-mono uppercase tracking-wider text-amber-400 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20">
+                                Tier 02 &bull; Targeted Battlegrounds
+                            </span>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-white mb-2">Constituency Campaign Suite</h3>
+                        <p class="text-sm text-slate-300 mb-6">
+                            Complete data science, voter modeling, and bilingual outreach suite for competitive NA/Provincial constituencies and by-elections.
+                        </p>
+                        <ul class="space-y-3 text-sm text-slate-200 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
+                                <span>Everything in <strong>Foundation Setup</strong></span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
+                                <span>Booth-Level Voter Analytics &amp; Swing-Voter ML Modeling</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
+                                <span>Bilingual Urdu/English Constituent Grievance &amp; Polling Slip Bot</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
+                                <span>Polling Agent Mobile Reporting &amp; Form-45 Capture App</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="selectTier('Constituency Campaign Suite', ['Digital Party Portal & Membership Management System', 'Voter & Constituency Data Analytics', 'Campaign War-Room & Live Election Day Dashboard', 'Automated Outreach & Constituent Grievance Bot'])"
+                        class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-navy-950 font-bold text-sm shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-2">
+                        <span>Select Constituency Suite</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Tier 3: Full National/Provincial War-Room -->
+                <div class="p-7 sm:p-8 rounded-3xl bg-navy-900/90 border border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-mono uppercase tracking-wider text-amber-400 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20">
+                                Tier 03 &bull; Enterprise Command
+                            </span>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-white mb-2">Full National / Provincial War-Room</h3>
+                        <p class="text-sm text-slate-400 mb-6">
+                            Full-scale sovereign AI cluster, real-time national election war-room, and dedicated engineering support for nationwide campaigns.
+                        </p>
+                        <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-1"></i>
+                                <span>All 6 Core Political IT &amp; AI Modules Integrated</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-1"></i>
+                                <span>Dedicated On-Premise Local LLM Server for Urdu/English Sentiment</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-1"></i>
+                                <span>National Central War-Room Live Wall &amp; Multi-Province Telemetry</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-1"></i>
+                                <span>24/7 Dedicated Technical Command Support on Election Week</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="selectTier('Full National/Provincial War-Room', ['Digital Party Portal & Membership Management System', 'Voter & Constituency Data Analytics', 'Campaign War-Room & Live Election Day Dashboard', 'AI Sentiment & Social Media Intelligence', 'Secure Party Communications & Private Cloud Infrastructure', 'Automated Outreach & Constituent Grievance Bot'])"
+                        class="w-full py-3.5 px-5 rounded-xl bg-navy-800 hover:bg-navy-850 text-white font-semibold text-sm border border-slate-700 hover:border-amber-500/50 transition-all flex items-center justify-center gap-2">
+                        <span>Select Full War-Room</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-amber-400"></i>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. Interactive Proposal & Consultation Builder Form -->
+        <section id="proposal-builder" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-slate-800/70">
+            <div class="p-6 sm:p-10 lg:p-12 rounded-3xl bg-gradient-to-b from-navy-900 to-navy-950 border border-slate-800 shadow-2xl">
+                <div class="max-w-2xl mb-10">
+                    <span class="text-xs font-mono uppercase tracking-widest text-emerald-400 font-semibold">Confidential Briefing &amp; Scope Builder</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 mb-3">
+                        Build Your Party's Campaign IT Proposal
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-400">
+                        Select the systems your party requires, specify your constituency scope, and generate a formal engagement brief ready to share with your leadership or send directly for consultation.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+                    <!-- Left Form Inputs -->
+                    <form id="proposal-form" class="lg:col-span-7 space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="party-name" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    Political Party / Movement Name *
+                                </label>
+                                <input type="text" id="party-name" required placeholder="e.g., Pakistan Awami Tehreek-e-Nau"
+                                    class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-800 text-slate-100 placeholder-slate-600 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors">
+                            </div>
+                            <div>
+                                <label for="leader-name" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    Contact Person &amp; Designation *
+                                </label>
+                                <input type="text" id="leader-name" required placeholder="e.g., Tariq Mahmood (Central Info Sec.)"
+                                    class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-800 text-slate-100 placeholder-slate-600 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="contact-info" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    Official Email or WhatsApp *
+                                </label>
+                                <input type="text" id="contact-info" required placeholder="secretariat@party.pk / +92 300..."
+                                    class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-800 text-slate-100 placeholder-slate-600 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors">
+                            </div>
+                            <div>
+                                <label for="engagement-tier" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    Preferred Engagement Tier
+                                </label>
+                                <select id="engagement-tier"
+                                    class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-800 text-slate-100 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors">
+                                    <option value="Foundation Setup">Tier 01: Foundation Setup</option>
+                                    <option value="Constituency Campaign Suite" selected>Tier 02: Constituency Campaign Suite</option>
+                                    <option value="Full National/Provincial War-Room">Tier 03: Full National/Provincial War-Room</option>
+                                    <option value="Custom Modular Deployment">Custom Modular Deployment</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Module Checkboxes -->
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider">
+                                    Select Required IT &amp; AI Modules
+                                </label>
+                                <span id="selected-count" class="text-xs font-mono text-emerald-400">2 modules selected</span>
+                            </div>
+                            <div id="module-checkboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <label class="flex items-center gap-3 p-3 rounded-xl bg-navy-950 border border-slate-800 hover:border-emerald-500/40 cursor-pointer transition-colors">
+                                    <input type="checkbox" value="Digital Party Portal & Membership Management System" checked class="module-cb w-4 h-4 accent-emerald-500 rounded">
+                                    <span class="text-xs sm:text-sm text-slate-200">Party Portal &amp; Membership</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 rounded-xl bg-navy-950 border border-slate-800 hover:border-emerald-500/40 cursor-pointer transition-colors">
+                                    <input type="checkbox" value="Voter & Constituency Data Analytics" checked class="module-cb w-4 h-4 accent-emerald-500 rounded">
+                                    <span class="text-xs sm:text-sm text-slate-200">Voter &amp; Constituency ML</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 rounded-xl bg-navy-950 border border-slate-800 hover:border-emerald-500/40 cursor-pointer transition-colors">
+                                    <input type="checkbox" value="Campaign War-Room & Live Election Day Dashboard" class="module-cb w-4 h-4 accent-emerald-500 rounded">
+                                    <span class="text-xs sm:text-sm text-slate-200">Live Election War-Room</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 rounded-xl bg-navy-950 border border-slate-800 hover:border-emerald-500/40 cursor-pointer transition-colors">
+                                    <input type="checkbox" value="AI Sentiment & Social Media Intelligence" class="module-cb w-4 h-4 accent-emerald-500 rounded">
+                                    <span class="text-xs sm:text-sm text-slate-200">Urdu/English AI Sentiment</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 rounded-xl bg-navy-950 border border-slate-800 hover:border-emerald-500/40 cursor-pointer transition-colors">
+                                    <input type="checkbox" value="Secure Party Communications & Private Cloud Infrastructure" class="module-cb w-4 h-4 accent-emerald-500 rounded">
+                                    <span class="text-xs sm:text-sm text-slate-200">Sovereign Private Cloud</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 rounded-xl bg-navy-950 border border-slate-800 hover:border-emerald-500/40 cursor-pointer transition-colors">
+                                    <input type="checkbox" value="Automated Outreach & Constituent Grievance Bot" class="module-cb w-4 h-4 accent-emerald-500 rounded">
+                                    <span class="text-xs sm:text-sm text-slate-200">WhatsApp &amp; Grievance Bot</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="campaign-notes" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                Constituency Scope, Timeline &amp; Security Notes
+                            </label>
+                            <textarea id="campaign-notes" rows="3" placeholder="e.g., Targeting 45 NA & 90 PP seats across Punjab; require on-premise server deployment and Urdu WhatsApp integration within 4 weeks..."
+                                class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-800 text-slate-100 placeholder-slate-600 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors resize-none"></textarea>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                            <button type="submit"
+                                class="flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-navy-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="file-check-2" class="w-4 h-4"></i>
+                                <span>Generate Formal Brief</span>
+                            </button>
+                            <button type="button" id="copy-proposal-btn"
+                                class="py-3.5 px-6 rounded-xl bg-navy-800 hover:bg-navy-850 text-amber-400 font-semibold text-sm border border-amber-500/30 hover:border-amber-400 transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                                <span>Copy Brief</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Right Live Formal Engagement Brief Preview -->
+                    <div class="lg:col-span-5 flex flex-col">
+                        <div class="flex-1 p-5 sm:p-6 rounded-2xl bg-navy-950 border border-slate-800 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
+                                    <span class="text-xs font-mono uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                                        <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                                        Live Engagement Brief
+                                    </span>
+                                    <span class="text-[11px] font-mono text-slate-500">NDA-READY</span>
+                                </div>
+                                <pre id="brief-preview" class="font-mono text-xs text-slate-300 whitespace-pre-wrap leading-relaxed overflow-x-auto"></pre>
+                            </div>
+
+                            <div class="mt-6 pt-4 border-t border-slate-800/80 text-[11px] text-slate-500 flex items-center justify-between">
+                                <span>Prepared for Confidential Leadership Review</span>
+                                <span class="text-emerald-400 font-mono">PK-IT-2026</span>
+                            </div>
+                        </div>
+
+                        <!-- Non-blocking Feedback Toast -->
+                        <div id="feedback-banner" class="hidden mt-4 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm flex items-start gap-2.5">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <span id="feedback-text"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 py-10 px-4 sm:px-6 lg:px-8 text-xs text-slate-400 bg-navy-950">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>&copy; 2026 <strong class="text-white">Waheed Hussain</strong> &mdash; Political Tech &amp; Campaign IT Services</span>
+            </div>
+            <div class="font-mono text-slate-500 text-center sm:text-right">
+                Sovereign AI &bull; Voter Analytics &bull; Election War-Rooms &bull; Pakistan
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Application Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Lucide icons
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const proposalForm = document.getElementById('proposal-form');
+            const copyProposalBtn = document.getElementById('copy-proposal-btn');
+            const briefPreview = document.getElementById('brief-preview');
+            const selectedCountEl = document.getElementById('selected-count');
+            const feedbackBanner = document.getElementById('feedback-banner');
+            const feedbackText = document.getElementById('feedback-text');
+            const checkboxes = document.querySelectorAll('.module-cb');
+
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Non-blocking status notification
+            function showFeedback(message, isWarning = false) {
+                feedbackBanner.classList.remove(
+                    'hidden',
+                    'bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-300',
+                    'bg-amber-500/10', 'border-amber-500/30', 'text-amber-300'
+                );
+                if (isWarning) {
+                    feedbackBanner.classList.add('bg-amber-500/10', 'border-amber-500/30', 'text-amber-300');
+                } else {
+                    feedbackBanner.classList.add('bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-300');
+                }
+                feedbackText.textContent = message;
+            }
+
+            // Build formatted engagement brief text from live inputs
+            function updateLiveBrief() {
+                const partyName = document.getElementById('party-name').value.trim() || '[Political Party / Movement Name]';
+                const leaderName = document.getElementById('leader-name').value.trim() || '[Authorized Representative]';
+                const contactInfo = document.getElementById('contact-info').value.trim() || '[Official Email / WhatsApp]';
+                const tier = document.getElementById('engagement-tier').value;
+                const notes = document.getElementById('campaign-notes').value.trim() || 'Standard constituency rollout & sovereign server deployment.';
+
+                const selectedModules = Array.from(checkboxes)
+                    .filter(cb => cb.checked)
+                    .map(cb => `  • ${cb.value}`);
+
+                selectedCountEl.textContent = `${selectedModules.length} module${selectedModules.length === 1 ? '' : 's'} selected`;
+
+                const modulesText = selectedModules.length > 0
+                    ? selectedModules.join('\n')
+                    : '  • [No modules selected yet]';
+
+                briefPreview.textContent =
+`CONFIDENTIAL CAMPAIGN IT ENGAGEMENT BRIEF
+==========================================
+To:      Waheed Hussain (Political Tech & AI Architect)
+Party:   ${partyName}
+Contact: ${leaderName} (${contactInfo})
+Tier:    ${tier}
+
+SELECTED INFRASTRUCTURE & AI MODULES:
+${modulesText}
+
+CAMPAIGN SCOPE & REQUIREMENTS:
+${notes}
+
+SECURITY & SOVEREIGNTY MANDATE:
+- 100% Party Data Custody & Self-Hosted Infrastructure
+- Bilingual (Urdu / English) Operational Readiness
+==========================================`;
+            }
+
+            // Attach live update listeners to all form controls
+            ['party-name', 'leader-name', 'contact-info', 'engagement-tier', 'campaign-notes'].forEach(id => {
+                document.getElementById(id).addEventListener('input', updateLiveBrief);
+                document.getElementById(id).addEventListener('change', updateLiveBrief);
+            });
+
+            checkboxes.forEach(cb => {
+                cb.addEventListener('change', updateLiveBrief);
+            });
+
+            // Expose helper to add/toggle a module from the 6 service cards
+            window.toggleModuleFromCard = function(moduleName) {
+                checkboxes.forEach(cb => {
+                    if (cb.value === moduleName) {
+                        cb.checked = true;
+                    }
+                });
+                updateLiveBrief();
+                document.getElementById('proposal-builder').scrollIntoView({ behavior: 'smooth' });
+                showFeedback(`Added "${moduleName}" to your Campaign Proposal Builder.`);
+            };
+
+            // Expose helper to pre-select a package tier and its modules
+            window.selectTier = function(tierName, modulesList) {
+                const tierSelect = document.getElementById('engagement-tier');
+                tierSelect.value = tierName;
+
+                checkboxes.forEach(cb => {
+                    cb.checked = modulesList.includes(cb.value);
+                });
+
+                updateLiveBrief();
+                document.getElementById('proposal-builder').scrollIntoView({ behavior: 'smooth' });
+                showFeedback(`Configured proposal with "${tierName}" (${modulesList.length} core modules selected).`);
+            };
+
+            // Copy formatted brief using execCommand for iframe compatibility
+            function copyBriefToClipboard() {
+                updateLiveBrief();
+                const tempTextarea = document.createElement('textarea');
+                tempTextarea.value = briefPreview.textContent;
+                document.body.appendChild(tempTextarea);
+                tempTextarea.select();
+                try {
+                    document.execCommand('copy');
+                    showFeedback('Formal Campaign IT Brief copied to clipboard! Ready to paste into WhatsApp, Email, or PDF.');
+                } catch (err) {
+                    showFeedback('Could not copy automatically. Please highlight and copy the brief text from the preview box.', true);
+                }
+                document.body.removeChild(tempTextarea);
+            }
+
+            copyProposalBtn.addEventListener('click', copyBriefToClipboard);
+
+            // Handle form submission
+            proposalForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                updateLiveBrief();
+                const partyName = document.getElementById('party-name').value.trim();
+                showFeedback(`Engagement brief generated for ${partyName}. Click "Copy Brief" to send it directly to leadership or your technical consultation channel.`);
+            });
+
+            // Initialize preview on load
+            updateLiveBrief();
+        });
+    </script>
+</body>
+</html>
